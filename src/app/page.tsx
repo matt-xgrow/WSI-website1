@@ -1,3 +1,4 @@
+import { LocalPartners } from "@/components/site/local-partners";
 import { JobGallery } from "@/components/site/job-gallery";
 import { FAQ } from "@/components/site/faq";
 import { Footer } from "@/components/site/footer";
@@ -53,6 +54,7 @@ export default function Home() {
         <div className="band-tint">
           <Reviews />
         </div>
+        <LocalPartners />
         <FAQ />
         <QuoteSection />
         <Footer />
