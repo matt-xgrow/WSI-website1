@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackEvent } from "@/lib/analytics";
+import { trackClickToCall, trackEvent } from "@/lib/analytics";
 
 function getLinkLabel(link: HTMLAnchorElement) {
   return link.getAttribute("aria-label") || link.textContent?.trim() || "";
@@ -25,6 +25,7 @@ export function TrackingEvents() {
           link_url: href,
           page_path: window.location.pathname,
         });
+        trackClickToCall();
         return;
       }
 
