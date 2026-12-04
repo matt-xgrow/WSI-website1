@@ -84,7 +84,7 @@ export const GUIDES: Guide[] = [
       "Pressure washing a concrete driveway with a rotary surface cleaner in Brisbane",
     readingMinutes: 8,
     published: "2026-05-08",
-    updated: "2026-11-25",
+    updated: "2026-12-04",
   },
   {
     slug: "driveway-stain-removal-brisbane",
@@ -104,8 +104,8 @@ export const GUIDES: Guide[] = [
     imageAlt:
       "Aerial view of a WSI Cleaning technician pressure washing a concrete driveway beside the work ute in Brisbane",
     readingMinutes: 8,
-    published: "2026-11-25",
-    updated: "2026-11-25",
+    published: "2026-12-04",
+    updated: "2026-12-04",
   },
   {
     slug: "mould-vs-lichen-vs-algae",
