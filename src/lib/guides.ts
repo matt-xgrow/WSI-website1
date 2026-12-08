@@ -194,6 +194,17 @@ export const GUIDES: Guide[] = [
   },
 ];
 
+/** Newest `updated` value. ISO dates sort lexicographically, so this stays in sync when a guide changes. */
+export function latestGuideUpdated(
+  guides: readonly Pick<Guide, "updated">[] = GUIDES,
+) {
+  let latest = guides[0]?.updated ?? "";
+  for (const guide of guides) {
+    if (guide.updated > latest) latest = guide.updated;
+  }
+  return latest;
+}
+
 export function getGuide(slug: string) {
   return GUIDES.find((g) => g.slug === slug);
 }

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { GUIDES } from "@/lib/guides";
+import { GUIDES, latestGuideUpdated } from "@/lib/guides";
 import { CONTENT_UPDATED, locations, services, SITE_URL } from "@/lib/site";
 
 function url(path: string) {
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     { path: "/about-us/", updated: CONTENT_UPDATED.about, freq: "monthly" as const, priority: 0.7 },
     { path: "/contact/", updated: CONTENT_UPDATED.about, freq: "monthly" as const, priority: 0.6 },
-    { path: "/guides/", updated: CONTENT_UPDATED.guides, freq: "weekly" as const, priority: 0.8 },
+    { path: "/guides/", updated: latestGuideUpdated(), freq: "weekly" as const, priority: 0.8 },
     { path: "/gallery/", updated: CONTENT_UPDATED.gallery, freq: "monthly" as const, priority: 0.5 },
     { path: "/privacy-policy/", updated: CONTENT_UPDATED.about, freq: "yearly" as const, priority: 0.2 },
     { path: "/terms/", updated: CONTENT_UPDATED.about, freq: "yearly" as const, priority: 0.2 },
