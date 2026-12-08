@@ -125,8 +125,8 @@ export const GUIDES: Guide[] = [
     imageAlt:
       "WSI Cleaning technician washing an exterior wall of a Brisbane home",
     readingMinutes: 6,
-    published: "2026-12-16",
-    updated: "2026-12-16",
+    published: "2026-12-08",
+    updated: "2026-12-08",
   },
   {
     slug: "mould-vs-lichen-vs-algae",
