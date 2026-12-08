@@ -108,6 +108,27 @@ export const GUIDES: Guide[] = [
     updated: "2026-12-04",
   },
   {
+    slug: "fence-cleaning-brisbane",
+    title: "Fence Cleaning Brisbane: Timber, Colorbond & Render | WSI",
+    headline:
+      "Fence Cleaning in Brisbane: Timber, Colorbond, Rendered and Pool Fences",
+    description:
+      "How to clean timber, Colorbond, rendered and pool fences in Brisbane: the right method for each, what to avoid, how often, and when to call a pro.",
+    excerpt:
+      "The right way to clean a fence in Brisbane depends on what it is made of.",
+    category: "pressure-washing",
+    categoryLabel: "Pressure Washing",
+    topic: "method",
+    topicLabel: "Method",
+    region: "Brisbane",
+    image: "/images/jobs/house-washing-brisbane-exterior-wall.webp",
+    imageAlt:
+      "WSI Cleaning technician washing an exterior wall of a Brisbane home",
+    readingMinutes: 6,
+    published: "2026-12-16",
+    updated: "2026-12-16",
+  },
+  {
     slug: "mould-vs-lichen-vs-algae",
     title:
       "Mould vs Lichen vs Algae — What's Growing on Your Brisbane Property",
