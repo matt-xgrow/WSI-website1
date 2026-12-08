@@ -8,10 +8,16 @@ import { StickyCTA } from "@/components/site/sticky-cta";
 import { TopBar } from "@/components/site/top-bar";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, graph } from "@/lib/seo/schema";
-import { GUIDES } from "@/lib/guides";
-import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
+import { GUIDES, latestGuideUpdated } from "@/lib/guides";
+import { SITE_URL } from "@/lib/site";
 
 const PAGE_URL = `${SITE_URL}/guides/`;
+const GUIDES_UPDATED = latestGuideUpdated();
+const GUIDES_UPDATED_LABEL = new Intl.DateTimeFormat("en-AU", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+}).format(new Date(`${GUIDES_UPDATED}T00:00:00`));
 const TITLE = "Guides - WSI Cleaning";
 const DESCRIPTION =
   "Pricing guides, method comparisons and frequency calendars for house washing, pressure cleaning and window cleaning across Greater Brisbane. Written from real jobs — not generic templates.";
@@ -97,7 +103,7 @@ export default function GuidesIndex() {
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#business` },
     mainEntity: { "@id": `${PAGE_URL}#guides-list` },
-    dateModified: CONTENT_UPDATED.guides,
+    dateModified: GUIDES_UPDATED,
   };
 
   const pageSchema = graph(
@@ -125,6 +131,11 @@ export default function GuidesIndex() {
             <h1>
               Exterior cleaning, <em className="hl-orange">explained</em>.
             </h1>
+            <p className="guide-meta">
+              <time dateTime={GUIDES_UPDATED} className="guide-meta-updated">
+                Updated {GUIDES_UPDATED_LABEL}
+              </time>
+            </p>
             <p>
               Pricing guides, method comparisons and frequency calendars for
               house washing, pressure washing and window cleaning across
