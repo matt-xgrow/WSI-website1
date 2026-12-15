@@ -314,11 +314,6 @@ function QuoteForm() {
         );
         return;
       }
-      trackLeadSubmitted({
-        form_name: "quote_section_form",
-        service: data.services.join(", "),
-        location: data.suburb,
-      });
       const redirectParams = new URLSearchParams();
       for (const [key, value] of Object.entries(campaign)) {
         if (value) redirectParams.set(key, value);
@@ -327,7 +322,17 @@ function QuoteForm() {
       redirectParams.set("suburb", data.suburb);
       redirectParams.set("city", data.suburb);
       redirectParams.set("lead_name", data.name.split(" ")[0] || data.name);
-      window.location.assign(`/thank-you/?${redirectParams.toString()}`);
+      const thankYouUrl = `/thank-you/?${redirectParams.toString()}`;
+      // Wait for GA4 to confirm generate_lead (max ~1 s, hard cap 1.2 s)
+      // before leaving the page, so the hit is not lost on navigation.
+      trackLeadSubmitted(
+        {
+          form_name: "quote_section_form",
+          service: data.services.join(", "),
+          location: data.suburb,
+        },
+        () => window.location.assign(thankYouUrl),
+      );
     } catch {
       setStatus("error");
       setErrorMsg(
