@@ -49,6 +49,8 @@ function sendGaEvent(eventName: string, params: AnalyticsParams, options: SendOp
     const gtag = ensureGtag();
     gtag("event", eventName, {
       ...params,
+      // sendBeacon survives the page being hidden (tel: dialer, navigation).
+      transport_type: "beacon",
       ...(onDone
         ? {
             event_callback: () => {
@@ -76,9 +78,9 @@ export function trackEvent(eventName: string, params: AnalyticsParams = {}) {
 }
 
 /** Standard GA4 phone conversion. Call alongside click_call on a tel: link. */
-export function trackClickToCall() {
+export function trackClickToCall(params: AnalyticsParams = {}) {
   if (typeof window === "undefined") return;
-  sendGaEvent("click_to_call", { method: "tel" });
+  sendGaEvent("click_to_call", { method: "tel", ...params });
 }
 
 /**
