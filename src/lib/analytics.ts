@@ -1,5 +1,7 @@
 "use client";
 
+import { GA_MEASUREMENT_ID } from "@/lib/tracking";
+
 type AnalyticsValue = string | number | boolean | undefined;
 type AnalyticsParams = Record<string, AnalyticsValue>;
 
@@ -54,7 +56,10 @@ function sendGaEvent(eventName: string, params: AnalyticsParams, options: SendOp
       // transport already survives navigation.
       ...(onDone
         ? {
-            event_callback: () => {
+            // gtag calls this once per destination (GA4, GTM, Ads). Only the
+            // GA4 callback (or gtag's own timeout, with no id) may continue.
+            event_callback: (destination?: unknown) => {
+              if (typeof destination === "string" && destination !== GA_MEASUREMENT_ID) return;
               window.clearTimeout(hardTimer);
               finish();
             },

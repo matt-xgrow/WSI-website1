@@ -19,19 +19,32 @@ export function TrackingScripts() {
           w.dataLayer = w.dataLayer || [];
           function gtag(){w.dataLayer.push(arguments);}
           w.gtag = w.gtag || gtag;
-          var g = d.createElement('script');
-          g.async = true;
-          g.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
-          d.head.appendChild(g);
           w.gtag('js', new Date());
           w.gtag('config', '${GA_MEASUREMENT_ID}');
           // Google Ads ${GOOGLE_ADS_ID} is loaded by ${GTM_ID}.
           // Do not config it here as well, or the Ads tag fires twice.
-          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-          })(w,d,'script','dataLayer','${GTM_ID}');
+          // ${GTM_ID} also has a Google tag for ${GA_MEASUREMENT_ID}. If GTM starts
+          // before gtag.js has loaded, GTM loads a second copy of the GA4 tag and
+          // the events sent from this site's code (generate_lead, click_to_call)
+          // are dropped. So GTM starts only after gtag.js has loaded (or failed),
+          // with a 2 s fallback so GTM, Ads and Clarity always load.
+          var started = false;
+          function startGtm(){
+            if (started) return;
+            started = true;
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(w,d,'script','dataLayer','${GTM_ID}');
+          }
+          var g = d.createElement('script');
+          g.async = true;
+          g.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
+          g.onload = startGtm;
+          g.onerror = startGtm;
+          w.setTimeout(startGtm, 2000);
+          d.head.appendChild(g);
         })(window,document);
       `}
     </Script>
