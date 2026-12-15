@@ -20,12 +20,9 @@ export function TrackingEvents() {
       const label = getLinkLabel(link);
 
       if (href.startsWith("tel:")) {
-        trackEvent("click_call", {
-          link_text: label,
-          link_url: href,
-          page_path: window.location.pathname,
-        });
-        trackClickToCall();
+        const page_path = window.location.pathname;
+        trackEvent("click_call", { link_text: label, link_url: href, page_path });
+        trackClickToCall({ link_url: href, page_path });
         return;
       }
 
