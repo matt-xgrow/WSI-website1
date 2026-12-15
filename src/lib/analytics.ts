@@ -49,8 +49,9 @@ function sendGaEvent(eventName: string, params: AnalyticsParams, options: SendOp
     const gtag = ensureGtag();
     gtag("event", eventName, {
       ...params,
-      // sendBeacon survives the page being hidden (tel: dialer, navigation).
-      transport_type: "beacon",
+      // No transport_type "beacon": in the preview test it made gtag send the
+      // same hit twice when the page navigates right after. gtag's default
+      // transport already survives navigation.
       ...(onDone
         ? {
             event_callback: () => {
