@@ -65,14 +65,7 @@ export function Hero() {
           </h1>
 
           <p className="hero-sub">
-            WSI Cleaning is a Brisbane-based exterior cleaning company,
-            operating across Greater Brisbane
-            since {site.foundingYear}. We specialise in external house wash
-            Brisbane services, soft-washing homes, pressure-cleaning
-            driveways and paving, polishing windows, clearing gutters and
-            restoring roofs — backed by {site.insuranceLabel.toLowerCase()}, rated{" "}
-            {site.rating} on Google and{" "}
-            {site.yearsInBusiness}+ years on the ground.
+            {`WSI Cleaning is a Brisbane-based exterior cleaning company, operating across Greater Brisbane since ${site.foundingYear}. We specialise in external house wash Brisbane services, soft-washing homes, pressure-cleaning driveways and paving, polishing windows, clearing gutters and restoring roofs — backed by ${site.insuranceLabel.toLowerCase()}, rated ${site.rating} on Google and ${site.yearsInBusiness}+ years on the ground.`}
           </p>
 
           <div className="hero-actions">
@@ -123,8 +116,8 @@ export function Hero() {
                       alt={s.alt}
                       fill
                       sizes="(max-width: 900px) 100vw, 45vw"
-                      priority={i === 0}
-                      fetchPriority={i === 0 ? "high" : "auto"}
+                      loading="lazy"
+                      fetchPriority="low"
                       className="hero-photo-img"
                     />
                   </div>

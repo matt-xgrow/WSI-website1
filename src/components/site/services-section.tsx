@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type ServiceEntry = {
   id: string;
@@ -116,6 +116,21 @@ const FILTERS = [
 
 export function ServicesSection() {
   const [filter, setFilter] = useState<"all" | "residential" | "commercial">("all");
+  const [showImages, setShowImages] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setShowImages(true);
+      },
+      { rootMargin: "200px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const filtered = filter === "all" ? SERVICES : SERVICES.filter((s) => s.kind === filter);
 
@@ -126,7 +141,7 @@ export function ServicesSection() {
   };
 
   return (
-    <section className="services" id="services">
+    <section className="services" id="services" ref={sectionRef}>
       <div className="section-head">
         <div className="section-head-left">
           <span className="eyebrow">
@@ -171,14 +186,16 @@ export function ServicesSection() {
           const inner = (
             <>
               <div className="service-img">
-                <Image
-                  src={s.img}
-                  alt={s.alt}
-                  width={720}
-                  height={495}
-                  sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
-                  className="service-photo"
-                />
+                {showImages ? (
+                  <Image
+                    src={s.img}
+                    alt={s.alt}
+                    width={720}
+                    height={495}
+                    sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
+                    className="service-photo"
+                  />
+                ) : null}
                 <div className="service-img-overlay">
                   <span>{isExternal ? "Get a quote" : "Learn more"}</span>
                   <span className="service-arrow">→</span>

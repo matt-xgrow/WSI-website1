@@ -1,5 +1,41 @@
 @import "tailwindcss";
 
+/* Size-adjusted fallbacks for the swap before Fraunces and Geist finish loading.
+   Arial / Times are what phones and desktops have. Liberation is what this
+   Linux Chrome (and Lighthouse) actually resolves. */
+@font-face {
+  font-family: geistAdjust;
+  src: local("Arial");
+  size-adjust: 106.28%;
+  ascent-override: 94.56%;
+  descent-override: 27.76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: geistAdjustLinux;
+  src: local("Liberation Sans");
+  size-adjust: 100%;
+  ascent-override: 94.56%;
+  descent-override: 27.76%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: frauncesAdjust;
+  src: local("Times New Roman");
+  size-adjust: 126.68%;
+  ascent-override: 77.2%;
+  descent-override: 20.13%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: frauncesAdjustLinux;
+  src: local("Liberation Serif");
+  size-adjust: 115%;
+  ascent-override: 85%;
+  descent-override: 20.13%;
+  line-gap-override: 0%;
+}
+
 /* ==========================================================================
    WSI Cleaning — Redesign
    Design system: Navy #1F2A66 + Cyan #3DC6ED + Orange #F7941E
@@ -47,10 +83,13 @@
   --blue-tint-2: #F3F9FD;
   --blue-tint-line: #D7E8F4;
 
-  /* Typography — Next.js CSS variables */
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
-  --font-body: var(--font-geist), -apple-system, "Segoe UI", system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  /* Real faces load after first paint. These locals match their metrics. */
+  --font-fraunces: frauncesAdjust, frauncesAdjustLinux, ui-serif, Georgia, serif;
+  --font-geist: geistAdjust, geistAdjustLinux, sans-serif;
+  --font-geist-mono: ui-monospace, "SF Mono", monospace;
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
 
   /* Spacing */
   --pad: clamp(20px, 4vw, 80px);

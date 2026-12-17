@@ -1,0 +1,26 @@
+@font-face {
+  font-family: fraunces;
+  src: url("/fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: geistSans;
+  src: url("/fonts/geist-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: geistMono;
+  src: url("/fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --font-fraunces: fraunces, frauncesAdjust, frauncesAdjustLinux, ui-serif, Georgia, serif;
+  --font-geist: geistSans, geistAdjust, geistAdjustLinux, sans-serif;
+  --font-geist-mono: geistMono, ui-monospace, "SF Mono", monospace;
+}
