@@ -1480,6 +1480,9 @@ details.faq-item > summary::marker { content: ""; }
 }
 @media (min-width: 901px) {
   .sub-hero-lcp .sub-hero-img { order: 2; }
+  /* Fraunces wraps this heading to 4 lines; the Times fallback wraps to 3
+     and was pushing the hero image and the blocks under the title. */
+  .sub-hero-stable-title h1 { min-height: 4.08em; }
 }
 .sub-hero h1 {
   font-family: var(--font-display);

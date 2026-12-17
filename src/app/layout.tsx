@@ -23,6 +23,7 @@ const fraunces = localFont({
   weight: "400 600",
   display: "swap",
   variable: "--font-fraunces",
+  preload: true,
   adjustFontFallback: "Times New Roman",
 });
 
@@ -31,6 +32,7 @@ const geistSans = localFont({
   weight: "400 600",
   display: "swap",
   variable: "--font-geist",
+  preload: true,
   adjustFontFallback: "Arial",
 });
 

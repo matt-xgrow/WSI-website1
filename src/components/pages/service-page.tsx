@@ -141,7 +141,15 @@ export function ServicePage({ slug }: { slug: string }) {
         <TopBar />
         <Nav />
 
-        <section className={hardSurfaceHero ? "sub-hero sub-hero-lcp" : "sub-hero"}>
+        <section
+          className={[
+            "sub-hero",
+            hardSurfaceHero ? "sub-hero-lcp" : "",
+            service.slug === "pressure-washing" ? "sub-hero-stable-title" : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
           {hardSurfaceHero ? (
             <div className="sub-hero-img">
               <img
