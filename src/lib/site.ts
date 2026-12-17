@@ -138,7 +138,7 @@ export const services = [
     name: "Solar Panel Cleaning",
     eyebrow: "Efficiency boost",
     title: "Solar Panel Cleaning Brisbane",
-    description: "Gentle, pure-water solar panel cleaning to maximize energy output by removing dust, bird droppings, and pollution.",
+    description: "Gentle, pure-water solar panel cleaning to maximise energy output by removing dust, bird droppings, and pollution.",
     image: "/images/glass-wash.jpg",
     intent: "For homeowners and businesses wanting to maintain peak efficiency of their solar energy system.",
     proof: "Chemical-free pure water systems, scratch-free brushes, and safe roof access equipment.",

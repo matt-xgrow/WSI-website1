@@ -5,6 +5,7 @@ export const CAMPAIGN_KEYS = [
   "utm_campaign",
   "utm_term",
   "utm_content",
+  "fbclid",
 ] as const;
 
 export type CampaignKey = (typeof CAMPAIGN_KEYS)[number];

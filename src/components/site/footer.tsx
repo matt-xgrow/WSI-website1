@@ -49,6 +49,7 @@ export function Footer() {
               height={120}
               className="footer-logo-img"
               style={{ height: 60, width: "auto" }}
+              sizes="(max-width:768px) 96px, 120px"
             />
             <p className="footer-about">
               WSI Cleaning is a Brisbane-based exterior cleaning company

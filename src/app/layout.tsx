@@ -123,7 +123,7 @@ export default function RootLayout({
         <TrackingScripts />
       </body>
       {clarityProjectId ? (
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        <Script id="microsoft-clarity" strategy="lazyOnload">
           {`
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};

@@ -25,22 +25,32 @@ export const BASELINE_META: Record<string, BaselineMeta> = {
     h1: "Pressure washing in Brisbane for driveways and hard surfaces",
   },
   "/driveway-cleaning/": {
-    title: "Driveway Cleaning - WSI Cleaning",
+    title: "Driveway Cleaning Brisbane | Concrete & Pavers | WSI",
+    description:
+      "Driveway cleaning in Brisbane for concrete, exposed aggregate and pavers. We lift oil stains, tyre marks, mould and grime. Get a free fixed quote.",
   },
   "/roof-cleaning/": {
     title: "Roof Cleaning - WSI Cleaning",
   },
   "/gutter-cleaning/": {
-    title: "Gutter Cleaning - WSI Cleaning",
+    title: "Gutter Cleaning Brisbane | Homes & Small Commercial | WSI",
+    description:
+      "Gutter cleaning in Brisbane for homes and small commercial sites. Clear blockages and flush downpipes before storm season. Free fixed quote.",
   },
   "/window-cleaning/": {
-    title: "Window Cleaning - WSI Cleaning",
+    title: "Window Cleaning Brisbane | Homes & Shopfronts | WSI",
+    description:
+      "Interior and exterior window cleaning in Brisbane for homes, offices, shopfronts and body corporate properties. Get a free fixed quote.",
   },
   "/solar-panel-cleaning/": {
-    title: "Solar Panel Cleaning - WSI Cleaning",
+    title: "Solar Panel Cleaning Brisbane | Pure-Water Clean | WSI",
+    description:
+      "Gentle pure-water solar panel cleaning in Brisbane. We remove dust, bird droppings and pollution so your panels can perform at their best.",
   },
   "/strata-cleaning/": {
-    title: "Strata Cleaning - WSI Cleaning",
+    title: "Strata & Body Corporate Cleaning Brisbane | WSI",
+    description:
+      "Exterior cleaning for Brisbane strata and body corporate properties: common areas, pathways and building washdowns. Free fixed quote.",
   },
   "/commercial-cleaning/": {
     title: "Commercial Pressure Cleaning Brisbane | Building Washing",
@@ -55,13 +65,54 @@ export const BASELINE_META: Record<string, BaselineMeta> = {
     h1: "Exterior cleaning in Brisbane",
   },
   "/about-us/": {
-    title: "About Us - WSI Cleaning",
+    title: "About WSI Cleaning | Brisbane Exterior Cleaners Since 2014",
+    description:
+      "Brisbane-based exterior cleaning company operating across Greater Brisbane since 2014. ABN 14 608 887 850. $20M public liability insurance. Rated 4.9 on Google.",
   },
   "/gallery/": {
-    title: "Gallery - WSI Cleaning",
+    title: "Exterior Cleaning Gallery | Brisbane Jobs | WSI Cleaning",
+    description:
+      "Browse WSI Cleaning's recent exterior cleaning jobs across Brisbane, including house washing, pressure cleaning and commercial maintenance.",
   },
   "/guides/": {
-    title: "Guides - WSI Cleaning",
+    title: "Exterior Cleaning Guides Brisbane | WSI Cleaning",
+    description:
+      "Pricing guides, method comparisons and frequency calendars for house washing, pressure cleaning and window cleaning across Greater Brisbane.",
+  },
+  "/guides/house-washing-cost-brisbane/": {
+    title: "House Washing Cost Brisbane 2026 | Price Per m² | WSI",
+    description:
+      "A typical Brisbane single-storey house wash costs $380–$650 in 2026. See how wall area, storeys, surface and condition change your quote.",
+  },
+  "/guides/mould-vs-lichen-vs-algae/": {
+    title: "Mould vs Lichen vs Algae on Brisbane Properties | WSI",
+    description:
+      "Black streaks are mould, crusty patches are lichen and green film is algae. Each needs a different treatment, and the wrong one wastes the clean.",
+  },
+  "/guides/pressure-washing-driveway-cost-brisbane/": {
+    title: "Driveway Pressure Washing Cost Brisbane 2026 | WSI",
+    description:
+      "A standard Brisbane driveway pressure wash costs $4–$8 per m² in 2026. Concrete is cheapest, pavers cost most and oil stains add $40–$120 each.",
+  },
+  "/guides/soft-wash-vs-pressure-wash/": {
+    title: "Soft Wash vs Pressure Wash: Which Does Your Home Need?",
+    description:
+      "Soft washing uses low-pressure chemistry for render and paint. Pressure washing uses 1,500–4,000 PSI for concrete and pavers. Pick the right method.",
+  },
+  "/guides/window-cleaning-brisbane-cost/": {
+    title: "Window Cleaning Cost Brisbane 2026 | What's Included | WSI",
+    description:
+      "A single-storey Brisbane home window clean costs $120–$240 in 2026, priced per pane. See what's included and how often homes need it.",
+  },
+  "/guides/driveway-stain-removal-brisbane/": {
+    title: "Driveway Stain Removal Brisbane: Oil, Rust & Tyre Marks",
+    description:
+      "How to remove oil, rust and tyre marks from a Brisbane driveway: what works, what to avoid, when stains won't fully lift, and when to call a pro.",
+  },
+  "/guides/fence-cleaning-brisbane/": {
+    title: "Fence Cleaning Brisbane: Timber, Colorbond & Render",
+    description:
+      "How to clean timber, Colorbond, rendered and pool fences in Brisbane: the right method for each, what to avoid, how often, and when to call a pro.",
   },
   "/privacy-policy/": {
     title: "Privacy Policy - WSI Cleaning",
@@ -74,9 +125,9 @@ export const BASELINE_META: Record<string, BaselineMeta> = {
       "Terms of use for the WSI Cleaning website and exterior cleaning services in Greater Brisbane.",
   },
   "/contact/": {
-    title: "Contact - WSI Cleaning",
+    title: "Contact WSI Cleaning | Free Fixed Quote in Brisbane",
     description:
-      "Request a fixed quote from WSI Cleaning or call 0451 371 212. Exterior cleaning across Greater Brisbane.",
+      "Request a free fixed quote from WSI Cleaning or call 0451 371 212. We do exterior cleaning for homes and businesses across Greater Brisbane.",
   },
   "/thank-you/": {
     title: "Thank you - WSI Cleaning",

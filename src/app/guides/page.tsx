@@ -9,6 +9,7 @@ import { TopBar } from "@/components/site/top-bar";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, graph } from "@/lib/seo/schema";
 import { GUIDES, latestGuideUpdated } from "@/lib/guides";
+import { BASELINE_META } from "@/lib/seo/baseline-meta";
 import { SITE_URL } from "@/lib/site";
 
 const PAGE_URL = `${SITE_URL}/guides/`;
@@ -21,22 +22,23 @@ const GUIDES_UPDATED_LABEL = new Intl.DateTimeFormat("en-AU", {
 const TITLE = "Guides - WSI Cleaning";
 const DESCRIPTION =
   "Pricing guides, method comparisons and frequency calendars for house washing, pressure cleaning and window cleaning across Greater Brisbane. Written from real jobs — not generic templates.";
+const meta = BASELINE_META["/guides/"];
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
+  title: { absolute: meta.title },
+  description: meta.description,
   alternates: { canonical: "/guides/" },
   openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
+    title: meta.title,
+    description: meta.description,
     url: "/guides/",
     type: "website",
     images: [{ url: "/images/soft-wash.jpg" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
+    title: meta.title,
+    description: meta.description,
     images: ["/images/soft-wash.jpg"],
   },
 };

@@ -86,6 +86,7 @@ export function Nav() {
             height={120}
             className="logo-img"
             style={{ height: 44, width: "auto" }}
+            sizes="(max-width:768px) 96px, 120px"
             priority
           />
         </Link>

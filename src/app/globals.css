@@ -1263,6 +1263,15 @@ details.faq-item > summary::marker { content: ""; }
   padding: 0 var(--pad);
   border-top: 1px solid var(--line);
 }
+.services,
+.why,
+.areas,
+.reviews,
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
 .footer {
   background: var(--navy-ink);
   color: var(--warm-2);

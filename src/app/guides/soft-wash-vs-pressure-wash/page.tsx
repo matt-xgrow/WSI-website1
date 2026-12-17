@@ -20,16 +20,18 @@ import {
   graph,
 } from "@/lib/seo/schema";
 import { getGuide } from "@/lib/guides";
+import { baselineFor } from "@/lib/seo/baseline-meta";
 import { site, SITE_URL } from "@/lib/site";
 
 const SLUG = "soft-wash-vs-pressure-wash";
 const GUIDE = getGuide(SLUG)!;
 const PAGE_URL = `${SITE_URL}/guides/${SLUG}/`;
-const TITLE = GUIDE.title;
-const DESCRIPTION = GUIDE.description;
+const meta = baselineFor(PAGE_URL.replace(SITE_URL, ""))!;
+const TITLE = meta.title;
+const DESCRIPTION = meta.description ?? GUIDE.description;
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `/guides/${SLUG}/` },
   openGraph: {

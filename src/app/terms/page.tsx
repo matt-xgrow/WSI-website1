@@ -26,6 +26,20 @@ export const metadata: Metadata = {
     type: "article",
     publishedTime: UPDATED,
     modifiedTime: UPDATED,
+    images: [
+      {
+        url: "/images/house-wash.jpg",
+        width: 1600,
+        height: 1200,
+        alt: "WSI Cleaning crew soft-washing a Queenslander home in Brisbane",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/images/house-wash.jpg"],
   },
 };
 
