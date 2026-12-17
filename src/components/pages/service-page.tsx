@@ -26,26 +26,38 @@ import { getService, locations, site, SITE_URL } from "@/lib/site";
 
 import { baselineFor } from "@/lib/seo/baseline-meta";
 
+const OG_FROM_BASELINE = new Set([
+  "/driveway-cleaning/",
+  "/gutter-cleaning/",
+  "/window-cleaning/",
+  "/solar-panel-cleaning/",
+  "/strata-cleaning/",
+]);
+
 export function serviceMetadata(slug: string): Metadata {
   const service = getService(slug);
   if (!service) return {};
   const canonical = `/${service.slug}/`;
   const baseline = baselineFor(canonical);
+  const followOg = OG_FROM_BASELINE.has(canonical);
+  const ogTitle = followOg && baseline?.title ? baseline.title : service.title;
+  const ogDescription =
+    followOg && baseline?.description ? baseline.description : service.description;
   return {
     title: { absolute: baseline?.title ?? service.title },
     description: baseline?.description ?? service.description,
     alternates: { canonical },
     openGraph: {
-      title: service.title,
-      description: service.description,
+      title: ogTitle,
+      description: ogDescription,
       url: canonical,
       images: [{ url: service.image }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: service.title,
-      description: service.description,
+      title: ogTitle,
+      description: ogDescription,
       images: [service.image],
     },
   };
@@ -129,7 +141,15 @@ export function ServicePage({ slug }: { slug: string }) {
         <TopBar />
         <Nav />
 
-        <section className={hardSurfaceHero ? "sub-hero sub-hero-lcp" : "sub-hero"}>
+        <section
+          className={[
+            "sub-hero",
+            hardSurfaceHero ? "sub-hero-lcp" : "",
+            service.slug === "pressure-washing" ? "sub-hero-stable-title" : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
           {hardSurfaceHero ? (
             <div className="sub-hero-img">
               <img

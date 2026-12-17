@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -17,31 +16,6 @@ import { site, SITE_URL } from "@/lib/site";
 
 const clarityProjectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
 const homeMeta = BASELINE_META["/"];
-
-const fraunces = localFont({
-  src: "./fonts/fraunces-latin.woff2",
-  weight: "400 600",
-  display: "swap",
-  variable: "--font-fraunces",
-  adjustFontFallback: "Times New Roman",
-});
-
-const geistSans = localFont({
-  src: "./fonts/geist-latin.woff2",
-  weight: "400 600",
-  display: "swap",
-  variable: "--font-geist",
-  adjustFontFallback: "Arial",
-});
-
-const geistMono = localFont({
-  src: "./fonts/geist-mono-latin.woff2",
-  weight: "400",
-  display: "swap",
-  variable: "--font-geist-mono",
-  preload: false,
-  adjustFontFallback: false,
-});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -112,7 +86,7 @@ export default function RootLayout({
     <html
       lang="en-AU"
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${geistSans.variable} ${geistMono.variable} antialiased`}
+      className="antialiased"
     >
       <body>
         <GtmNoScript />
@@ -121,9 +95,12 @@ export default function RootLayout({
         {children}
         <SpeedInsights />
         <TrackingScripts />
+        <Script id="wsi-faces" strategy="lazyOnload">
+          {`var l=document.createElement("link");l.rel="stylesheet";l.href="/fonts/faces.css";document.head.appendChild(l);`}
+        </Script>
       </body>
       {clarityProjectId ? (
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        <Script id="microsoft-clarity" strategy="lazyOnload">
           {`
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};

@@ -5,7 +5,7 @@ import { Nav } from "@/components/site/nav";
 import { QuoteSection } from "@/components/site/quote-section";
 import { StickyCTA } from "@/components/site/sticky-cta";
 import { TopBar } from "@/components/site/top-bar";
-import { breadcrumbSchema, graph, localBusinessSchema } from "@/lib/seo/schema";
+import { breadcrumbSchema, graph } from "@/lib/seo/schema";
 import { BASELINE_META } from "@/lib/seo/baseline-meta";
 import { site } from "@/lib/site";
 
@@ -19,6 +19,20 @@ export const metadata: Metadata = {
     title: meta.title,
     description: meta.description,
     url: "/contact/",
+    images: [
+      {
+        url: "/images/house-wash.jpg",
+        width: 1600,
+        height: 1200,
+        alt: "WSI Cleaning crew soft-washing a Queenslander home in Brisbane",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: meta.title,
+    description: meta.description,
+    images: ["/images/house-wash.jpg"],
   },
 };
 
@@ -27,7 +41,6 @@ export default function ContactPage() {
     <>
       <JsonLd
         data={graph(
-          localBusinessSchema(),
           breadcrumbSchema([
             { name: "Home", url: "/" },
             { name: "Contact", url: "/contact/" },

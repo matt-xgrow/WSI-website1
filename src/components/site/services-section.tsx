@@ -177,6 +177,7 @@ export function ServicesSection() {
                   width={720}
                   height={495}
                   sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw"
+                  loading="lazy"
                   className="service-photo"
                 />
                 <div className="service-img-overlay">

@@ -23,6 +23,7 @@ import {
   graph,
 } from "@/lib/seo/schema";
 import { getGuide } from "@/lib/guides";
+import { baselineFor } from "@/lib/seo/baseline-meta";
 import { site, SITE_URL } from "@/lib/site";
 import post from "@/content/driveway-stain-removal-brisbane.json";
 
@@ -288,13 +289,15 @@ const TOC = [
   { id: "faqs", label: "FAQ" },
 ];
 
+const meta = baselineFor(`/guides/${SLUG}/`)!;
+
 export const metadata: Metadata = {
-  title: { absolute: GUIDE.title },
-  description: GUIDE.description,
+  title: { absolute: meta.title },
+  description: meta.description,
   alternates: { canonical: `/guides/${SLUG}/` },
   openGraph: {
-    title: GUIDE.title,
-    description: GUIDE.description,
+    title: meta.title,
+    description: meta.description,
     url: `/guides/${SLUG}/`,
     images: [{ url: GUIDE.image, alt: GUIDE.imageAlt }],
     type: "article",
@@ -303,8 +306,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: GUIDE.title,
-    description: GUIDE.description,
+    title: meta.title,
+    description: meta.description,
     images: [GUIDE.image],
   },
 };

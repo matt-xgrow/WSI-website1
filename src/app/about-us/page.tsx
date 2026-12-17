@@ -8,15 +8,18 @@ import { StickyCTA } from "@/components/site/sticky-cta";
 import { TopBar } from "@/components/site/top-bar";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, graph } from "@/lib/seo/schema";
+import { BASELINE_META } from "@/lib/seo/baseline-meta";
 import { services, site, SITE_URL } from "@/lib/site";
 
+const meta = BASELINE_META["/about-us/"];
+
 export const metadata: Metadata = {
-  title: { absolute: "About Us - WSI Cleaning" },
-  description: `Brisbane-based exterior cleaning company operating across Greater Brisbane since ${site.foundingYear}. ABN ${site.abnDisplay}. ${site.insuranceLabel}. Rated ${site.rating} on Google.`,
+  title: { absolute: meta.title },
+  description: meta.description,
   alternates: { canonical: "/about-us/" },
   openGraph: {
-    title: "About WSI Cleaning",
-    description: `Exterior cleaning specialists since ${site.foundingYear}. ${site.insuranceLabel}. Greater Brisbane.`,
+    title: meta.title,
+    description: meta.description,
     url: "/about-us/",
     images: [{ url: "/images/wsi-team.jpg" }],
     type: "website",

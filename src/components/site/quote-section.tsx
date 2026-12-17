@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { trackLeadSubmitted } from "@/lib/analytics";
+import { trackEvent, trackLeadSubmitted } from "@/lib/analytics";
 import { readCampaignParams } from "@/lib/campaign";
 import { site } from "@/lib/site";
 
@@ -264,11 +264,32 @@ function QuoteForm() {
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const stepsSent = useRef<Set<number>>(new Set());
+
+  const markStep = (step: number, stepName: string) => {
+    if (stepsSent.current.has(step)) return;
+    stepsSent.current.add(step);
+    trackEvent("form_step", {
+      form_name: "quote_section_form",
+      step_number: step,
+      step_name: stepName,
+      page_path: window.location.pathname,
+    });
+  };
+
+  useEffect(() => {
+    if (data.name && data.phone && data.suburb) {
+      markStep(2, "contact_details");
+    }
+    // markStep is stable for a page view: the ref blocks a second send.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.name, data.phone, data.suburb]);
 
   const update = <K extends keyof Data>(k: K, v: Data[K]) =>
     setData((d) => ({ ...d, [k]: v }));
 
   const toggleService = (service: string) => {
+    if (!data.services.includes(service)) markStep(1, "service");
     setData((current) => {
       const has = current.services.includes(service);
       return {
@@ -286,6 +307,7 @@ function QuoteForm() {
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!canSubmit) return;
+    markStep(3, "submit");
     setStatus("loading");
     setErrorMsg("");
     const campaign = readCampaignParams();
@@ -322,6 +344,7 @@ function QuoteForm() {
       redirectParams.set("suburb", data.suburb);
       redirectParams.set("city", data.suburb);
       redirectParams.set("lead_name", data.name.split(" ")[0] || data.name);
+      redirectParams.set("lc", String(Date.now())); // lead-confirmation stamp, used only by the thank-you guard
       const thankYouUrl = `/thank-you/?${redirectParams.toString()}`;
       // Wait for GA4 to confirm generate_lead (max ~1 s, hard cap 1.2 s)
       // before leaving the page, so the hit is not lost on navigation.

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { trackClickToCall, trackEvent } from "@/lib/analytics";
+import { readCampaignParams } from "@/lib/campaign";
 
 function getLinkLabel(link: HTMLAnchorElement) {
   return link.getAttribute("aria-label") || link.textContent?.trim() || "";
@@ -9,6 +10,7 @@ function getLinkLabel(link: HTMLAnchorElement) {
 
 export function TrackingEvents() {
   useEffect(() => {
+    readCampaignParams();
     const onClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
