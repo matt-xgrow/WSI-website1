@@ -10,6 +10,7 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     clarity?: (command: "event", eventName: string) => void;
     dataLayer?: unknown[];
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
@@ -108,4 +109,40 @@ export function trackLeadSubmitted(params: AnalyticsParams = {}, onDone?: () => 
     },
     { onDone },
   );
+}
+
+/** GA4 form_start. Call once per form session on first focus or change. */
+export function trackFormStart(params: AnalyticsParams = {}) {
+  trackEvent("form_start", params);
+}
+
+/** GA4 form_step. Call on each multi-step form transition. */
+export function trackFormStep(params: AnalyticsParams = {}) {
+  trackEvent("form_step", params);
+}
+
+function trackMeta(eventName: string) {
+  if (typeof window === "undefined") return;
+  try {
+    if (typeof window.fbq === "function") {
+      window.fbq("track", eventName);
+    }
+  } catch {
+    // A tracking failure must never block the visitor.
+  }
+}
+
+/** Meta Pixel PageView after the first load (client-side route changes). */
+export function trackMetaPageView() {
+  trackMeta("PageView");
+}
+
+/** Meta Pixel Lead. Call once after a successful form submission. */
+export function trackMetaLead() {
+  trackMeta("Lead");
+}
+
+/** Meta Pixel Contact. Call on tel: link clicks. */
+export function trackMetaContact() {
+  trackMeta("Contact");
 }

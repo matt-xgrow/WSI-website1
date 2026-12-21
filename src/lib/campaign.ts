@@ -1,5 +1,9 @@
 export const CAMPAIGN_KEYS = [
   "gclid",
+  "gbraid",
+  "wbraid",
+  "fbclid",
+  "msclkid",
   "utm_source",
   "utm_medium",
   "utm_campaign",

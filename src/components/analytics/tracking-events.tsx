@@ -1,13 +1,34 @@
 "use client";
 
-import { useEffect } from "react";
-import { trackClickToCall, trackEvent } from "@/lib/analytics";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import {
+  trackClickToCall,
+  trackEvent,
+  trackMetaContact,
+  trackMetaPageView,
+} from "@/lib/analytics";
+import { readCampaignParams } from "@/lib/campaign";
 
 function getLinkLabel(link: HTMLAnchorElement) {
   return link.getAttribute("aria-label") || link.textContent?.trim() || "";
 }
 
 export function TrackingEvents() {
+  const pathname = usePathname();
+  const isFirstPath = useRef(true);
+
+  useEffect(() => {
+    // Capture click IDs on first paint and after client navigations so they
+    // survive in sessionStorage after the landing query string is gone.
+    readCampaignParams();
+    if (isFirstPath.current) {
+      isFirstPath.current = false;
+      return;
+    }
+    trackMetaPageView();
+  }, [pathname]);
+
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const target = event.target;
@@ -23,6 +44,7 @@ export function TrackingEvents() {
         const page_path = window.location.pathname;
         trackEvent("click_call", { link_text: label, link_url: href, page_path });
         trackClickToCall({ link_url: href, page_path });
+        trackMetaContact();
         return;
       }
 

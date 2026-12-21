@@ -30,6 +30,9 @@ The layout loads:
 
 - GTM `GTM-M9FBSTTS` once
 - GA4 `G-JCY0TFZGHZ` once, on a single `gtag.js`
+- Meta Pixel `2639449293028458` once (`fbq('init')` + `PageView`). The noscript fallback sits at the top of `<body>`, never in `<head>`.
+
+`Lead` fires once after a successful quote submission. `Contact` fires on `tel:` link clicks. Client-side route changes fire another `PageView`.
 
 The published GTM container already loads Google Ads `AW-738839583`. This site does not call `gtag('config')` or `gtag('event', 'conversion')` for Ads. The thank-you conversion `AW-738839583/dFcSCO6hqsYDEJ-Yp-AC` is fired by GTM when the URL contains `thank-you`. There is no `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL`. GTM currently has that conversion tag twice; pausing one of them is a GTM change, not a code change.
 
@@ -43,7 +46,9 @@ The form posts to the same HighLevel webhook as the live site:
 
 `https://services.leadconnectorhq.com/hooks/6ksBbMfBYrXKzD7guCyk/webhook-trigger/6bfc99c0-fcce-4629-8dd5-9317512cdd68`
 
-`gclid` and `utm_*` are stored for the session and included on the webhook and on the redirect to `/thank-you/`.
+`gclid`, `gbraid`, `wbraid`, `fbclid`, `msclkid` and `utm_*` are stored in `sessionStorage` for the session (captured on first paint, including after client navigations) and included on the webhook and on the redirect to `/thank-you/`.
+
+GA4 `form_start` fires once per form session on the first focus or change in a lead/quote form. `form_step` is sent through the same `gtag('event')` path when a multi-step form reports a step transition (`step_number`, `step_name`). The live quote form is a single step, so it currently sends `form_start` only.
 
 ## Google Business Profile fields
 

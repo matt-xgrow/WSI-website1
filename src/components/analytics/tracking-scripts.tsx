@@ -1,5 +1,11 @@
 import Script from "next/script";
-import { GA_MEASUREMENT_ID, GOOGLE_ADS_ID, GTM_ID, TRACKING_HOSTS } from "@/lib/tracking";
+import {
+  GA_MEASUREMENT_ID,
+  GOOGLE_ADS_ID,
+  GTM_ID,
+  META_PIXEL_ID,
+  TRACKING_HOSTS,
+} from "@/lib/tracking";
 
 /**
  * GA4 is loaded once here. GTM is loaded once and already fires Google Ads
@@ -48,6 +54,52 @@ export function TrackingScripts() {
         })(window,document);
       `}
     </Script>
+  );
+}
+
+/**
+ * Meta Pixel base code. Loads only on production hosts, same as GA4/GTM.
+ * The noscript fallback is rendered separately at the top of <body> — never
+ * inside <head>, which breaks some production HTML parsers.
+ */
+export function MetaPixelScripts() {
+  return (
+    <Script id="meta-pixel" strategy="afterInteractive">
+      {`
+        (function(w,d){
+          if (${JSON.stringify(TRACKING_HOSTS)}.indexOf(w.location.hostname) === -1) return;
+          if (w.fbq) return;
+          !function(f,b,e,v,n,t,s){
+            if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)
+          }(w,d,'script','https://connect.facebook.net/en_US/fbevents.js');
+          w.fbq('init', '${META_PIXEL_ID}');
+          w.fbq('track', 'PageView');
+        })(window,document);
+      `}
+    </Script>
+  );
+}
+
+/** No-JS Meta Pixel fallback. Must sit in <body>, never in <head>. */
+export function MetaPixelNoScript() {
+  if (process.env.VERCEL_ENV !== "production") return null;
+  return (
+    <noscript>
+      {/* 1x1 tracking pixel; next/image is not appropriate here. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        height="1"
+        width="1"
+        style={{ display: "none" }}
+        src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
+        alt=""
+      />
+    </noscript>
   );
 }
 
