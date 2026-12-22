@@ -1,8 +1,10 @@
 "use client";
 
 import { ArrowRight, CheckCircle2, Loader2, Phone } from "lucide-react";
-import { FormEvent, useState } from "react";
-import { trackLeadSubmitted } from "@/lib/analytics";
+import { FormEvent, useRef, useState } from "react";
+import { trackLeadSubmitted, trackMetaLead } from "@/lib/analytics";
+import { readCampaignParams } from "@/lib/campaign";
+import { useLeadFormTracking } from "@/lib/form-tracking";
 import { site } from "@/lib/site";
 
 const serviceOptions = [
@@ -25,6 +27,9 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
     "idle",
   );
   const [message, setMessage] = useState("");
+  const leadTracked = useRef(false);
+  const formName = compact ? "compact_lead_form" : "lead_form";
+  const { markStart, reset: resetFormTracking } = useLeadFormTracking(formName);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,6 +38,7 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const campaign = readCampaignParams();
     const payload = {
       name: String(formData.get("name") ?? ""),
       phone: String(formData.get("phone") ?? ""),
@@ -42,6 +48,7 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
       propertyType: String(formData.get("propertyType") ?? ""),
       message: String(formData.get("message") ?? ""),
       sourcePath: window.location.pathname,
+      ...campaign,
     };
 
     const response = await fetch("/api/leads", {
@@ -61,15 +68,21 @@ export function LeadForm({ compact = false }: { compact?: boolean }) {
     form.reset();
     setState("success");
     setMessage(result.message);
+    if (!leadTracked.current) {
+      leadTracked.current = true;
+      trackMetaLead();
+    }
     trackLeadSubmitted({
-      form_name: compact ? "compact_lead_form" : "lead_form",
+      form_name: formName,
       service: payload.service,
       location: payload.suburb,
     });
+    leadTracked.current = false;
+    resetFormTracking();
   }
 
   return (
-    <form className="lead-form" onSubmit={onSubmit}>
+    <form className="lead-form" onSubmit={onSubmit} onFocusCapture={markStart} onChange={markStart}>
       <div className="form-heading">
         <span>Free quote · No obligation</span>
         <strong>Tell us what needs cleaning.</strong>

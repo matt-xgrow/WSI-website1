@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { trackLeadSubmitted } from "@/lib/analytics";
+import { trackLeadSubmitted, trackMetaLead } from "@/lib/analytics";
 import { readCampaignParams } from "@/lib/campaign";
+import { useLeadFormTracking } from "@/lib/form-tracking";
 import { site } from "@/lib/site";
 
 const SERVICES = [
@@ -264,11 +265,18 @@ function QuoteForm() {
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const leadTracked = useRef(false);
+  const { markStart, reset: resetFormTracking } = useLeadFormTracking(
+    "quote_section_form",
+  );
 
-  const update = <K extends keyof Data>(k: K, v: Data[K]) =>
+  const update = <K extends keyof Data>(k: K, v: Data[K]) => {
+    markStart();
     setData((d) => ({ ...d, [k]: v }));
+  };
 
   const toggleService = (service: string) => {
+    markStart();
     setData((current) => {
       const has = current.services.includes(service);
       return {
@@ -325,6 +333,10 @@ function QuoteForm() {
       const thankYouUrl = `/thank-you/?${redirectParams.toString()}`;
       // Wait for GA4 to confirm generate_lead (max ~1 s, hard cap 1.2 s)
       // before leaving the page, so the hit is not lost on navigation.
+      if (!leadTracked.current) {
+        leadTracked.current = true;
+        trackMetaLead();
+      }
       trackLeadSubmitted(
         {
           form_name: "quote_section_form",
@@ -384,6 +396,8 @@ function QuoteForm() {
           onClick={() => {
             setStatus("idle");
             setData(INITIAL);
+            leadTracked.current = false;
+            resetFormTracking();
           }}
         >
           Submit another →
@@ -393,7 +407,7 @@ function QuoteForm() {
   }
 
   return (
-    <form className="quote-form" onSubmit={submit}>
+    <form className="quote-form" onSubmit={submit} onFocusCapture={markStart}>
       <div className="q-row">
         <div className="q-field">
           <label id="qf-service-label">

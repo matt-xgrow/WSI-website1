@@ -12,7 +12,7 @@ const PAGE_URL = `${SITE_URL}/privacy-policy/`;
 const TITLE = "Privacy Policy - WSI Cleaning";
 const DESCRIPTION =
   "How WSI Cleaning collects, uses, stores and protects your personal information when you request a quote or use our website.";
-const UPDATED = "2026-04-26";
+const UPDATED = "2026-12-21";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
             </h1>
             <p>
               How {site.legalName} collects, uses and protects your personal
-              information. Last updated 26 April 2026.
+              information. Last updated 21 December 2026.
             </p>
           </div>
         </section>
@@ -126,10 +126,12 @@ export default function PrivacyPage() {
         <section className="content-section">
           <h2>Cookies and analytics</h2>
           <p>
-            Our website uses minimal first-party cookies for site functionality
-            and aggregated analytics (page views, traffic sources). We do not
-            run advertising trackers on this site. Analytics data is anonymised
-            and is not used to identify individuals.
+            Our website uses cookies and similar technologies for site
+            functionality, analytics and advertising measurement. This includes
+            Google Analytics, Google Ads (via Google Tag Manager) and the Meta
+            Pixel. These tools record page views, traffic sources, phone-link
+            clicks and quote-form activity so we can measure which ads and
+            pages lead to enquiries.
           </p>
         </section>
 

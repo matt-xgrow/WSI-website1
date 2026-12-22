@@ -3,7 +3,12 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-import { GtmNoScript, TrackingScripts } from "@/components/analytics/tracking-scripts";
+import {
+  GtmNoScript,
+  MetaPixelNoScript,
+  MetaPixelScripts,
+  TrackingScripts,
+} from "@/components/analytics/tracking-scripts";
 import { TrackingEvents } from "@/components/analytics/tracking-events";
 import { JsonLd } from "@/components/seo/json-ld";
 import { BASELINE_META } from "@/lib/seo/baseline-meta";
@@ -116,11 +121,13 @@ export default function RootLayout({
     >
       <body>
         <GtmNoScript />
+        <MetaPixelNoScript />
         <JsonLd data={globalSchema} />
         <TrackingEvents />
         {children}
         <SpeedInsights />
         <TrackingScripts />
+        <MetaPixelScripts />
       </body>
       {clarityProjectId ? (
         <Script id="microsoft-clarity" strategy="afterInteractive">
