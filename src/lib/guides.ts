@@ -27,6 +27,26 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "commercial-window-cleaning-brisbane",
+    title: "Building Window Cleaning in Brisbane: Commercial & Strata Guide | WSI",
+    headline: "Building Window Cleaning in Brisbane: Commercial & Strata Guide",
+    description:
+      "Planning building window cleaning in Brisbane? Compare pure-water pole systems, safety planning, frequency and what to include in a commercial scope.",
+    excerpt:
+      "Clean glazing makes an immediate difference to how tenants, customers and visitors perceive a commercial or strata building.",
+    category: "window-cleaning",
+    categoryLabel: "Window Cleaning",
+    topic: "frequency",
+    topicLabel: "Frequency",
+    region: "Brisbane",
+    image: "/images/window-cleaning.jpg",
+    imageAlt:
+      "Professional window cleaner using a deionised-water pole system on a Brisbane Queenslander",
+    readingMinutes: 2,
+    published: "2026-12-30",
+    updated: "2026-12-30",
+  },
+  {
     slug: "soft-wash-vs-pressure-wash",
     title:
       "Soft Wash vs Pressure Wash — Which Does My Brisbane Property Need?",
