@@ -25,22 +25,32 @@ export const BASELINE_META: Record<string, BaselineMeta> = {
     h1: "Pressure washing in Brisbane for driveways and hard surfaces",
   },
   "/driveway-cleaning/": {
-    title: "Driveway Cleaning - WSI Cleaning",
+    title: "Driveway Cleaning Brisbane | Concrete & Pavers | WSI",
+    description: "Driveway cleaning in Brisbane to remove oil stains, tyre marks, dirt and mould from concrete, exposed aggregate and pavers. Get a quote from WSI.",
+    h1: "Driveway Cleaning in Brisbane",
   },
   "/roof-cleaning/": {
     title: "Roof Cleaning - WSI Cleaning",
   },
   "/gutter-cleaning/": {
-    title: "Gutter Cleaning - WSI Cleaning",
+    title: "Gutter Cleaning Brisbane | Before Storm Season | WSI",
+    description: "Gutter cleaning in Brisbane for homes and small commercial properties, helping reduce overflow and blockages before storm season. Get a quote from WSI.",
+    h1: "Gutter Cleaning in Brisbane",
   },
   "/window-cleaning/": {
-    title: "Window Cleaning - WSI Cleaning",
+    title: "Window Cleaning Brisbane | Interior & Exterior Glass | WSI",
+    description: "Window cleaning in Brisbane for homes, offices, shopfronts and strata buildings, inside and out. Get a quote from WSI Cleaning.",
+    h1: "Window Cleaning in Brisbane",
   },
   "/solar-panel-cleaning/": {
-    title: "Solar Panel Cleaning - WSI Cleaning",
+    title: "Solar Panel Cleaning Brisbane | Pure-Water Clean | WSI",
+    description: "Solar panel cleaning in Brisbane with pure water to remove dust, bird droppings and pollution. Get a quote from WSI Cleaning.",
+    h1: "Solar Panel Cleaning in Brisbane",
   },
   "/strata-cleaning/": {
-    title: "Strata Cleaning - WSI Cleaning",
+    title: "Strata Cleaning Brisbane | Body Corporate Exteriors | WSI",
+    description: "Strata cleaning in Brisbane for body corporate properties, including common areas, pathways and building washdowns. Get a quote from WSI Cleaning.",
+    h1: "Strata Cleaning in Brisbane",
   },
   "/commercial-cleaning/": {
     title: "Commercial Pressure Cleaning Brisbane | Building Washing",

@@ -26,6 +26,15 @@ import { getService, locations, site, SITE_URL } from "@/lib/site";
 
 import { baselineFor } from "@/lib/seo/baseline-meta";
 
+// These service pages use the same title and description for social sharing.
+const SYNCED_OPEN_GRAPH_PATHS = new Set([
+  "/window-cleaning/",
+  "/solar-panel-cleaning/",
+  "/driveway-cleaning/",
+  "/gutter-cleaning/",
+  "/strata-cleaning/",
+]);
+
 export function serviceMetadata(slug: string): Metadata {
   const service = getService(slug);
   if (!service) return {};
@@ -36,8 +45,14 @@ export function serviceMetadata(slug: string): Metadata {
     description: baseline?.description ?? service.description,
     alternates: { canonical },
     openGraph: {
-      title: service.title,
-      description: service.description,
+      title:
+        SYNCED_OPEN_GRAPH_PATHS.has(canonical) && baseline
+          ? baseline.title
+          : service.title,
+      description:
+        SYNCED_OPEN_GRAPH_PATHS.has(canonical) && baseline?.description
+          ? baseline.description
+          : service.description,
       url: canonical,
       images: [{ url: service.image }],
       type: "website",
