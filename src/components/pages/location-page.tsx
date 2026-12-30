@@ -63,6 +63,17 @@ function LocationH1({ text, emphasis }: { text: string; emphasis: string }) {
   );
 }
 
+const BRISBANE_SERVICE_ALTS: Record<string, string> = {
+  "house-washing": "House washing in Brisbane",
+  "pressure-washing": "Pressure washing in Brisbane",
+  "window-cleaning": "Window cleaning in Brisbane",
+  "gutter-cleaning": "Gutter cleaning in Brisbane",
+  "driveway-cleaning": "Driveway cleaning in Brisbane",
+  "solar-panel-cleaning": "Solar panel cleaning in Brisbane",
+  "strata-cleaning": "Strata cleaning in Brisbane",
+  "commercial-cleaning": "Commercial pressure cleaning in Brisbane",
+};
+
 export function LocationPage({ slug }: { slug: string }) {
   const location = getLocation(slug);
   if (!location) notFound();
@@ -209,7 +220,11 @@ export function LocationPage({ slug }: { slug: string }) {
               >
                 <Image
                   src={service.image}
-                  alt=""
+                  alt={
+                    location.slug === "brisbane"
+                      ? BRISBANE_SERVICE_ALTS[service.slug] ?? ""
+                      : ""
+                  }
                   width={72}
                   height={72}
                   style={{
